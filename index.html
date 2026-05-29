@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人品牌首頁</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --text-color: #333;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --footer-bg: #1f2937;
+            --footer-text: #d1d5db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--card-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.6);
+        }
+
+        .avatar-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* About */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex: 1 1 250px;
+            text-align: center;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Links */
+        .links-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .link-item {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .link-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Contact */
+        .contact-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .avatar {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MyBrand</div>
+        <div class="nav-links">
+            <a href="#about">關於我</a>
+            <a href="#skills">技能</a>
+            <a href="#portfolio">作品集</a>
+            <a href="#links">連結</a>
+            <a href="#contact">聯絡</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <img src="banner.jpg" alt="Banner" class="hero-bg">
+        <div class="avatar-container">
+            <img src="avatar.jpg" alt="個人頭像" class="avatar">
+        </div>
+        <h1>你的名字</h1>
+        <p>在這裡寫下你的個人簡介，簡單有力地介紹你是誰，以及你能提供什麼價值。</p>
+        <a href="#portfolio" class="btn">查看作品集</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">關於我</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>這裡可以放更詳細的個人介紹。你可以談談你的職涯歷程、你的理念，以及你為什麼熱愛你所做的事情。</p>
+                <p>保持段落簡潔，並使用清晰的語言來吸引讀者的注意力。</p>
+                <p>記住，這是一個展示你專業形象的地方，所以請確保內容是正向且具啟發性的。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">專業技能</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>技能一</h3>
+                <p>描述你對此技能的熟練程度以及相關經驗。</p>
+            </div>
+            <div class="skill-card">
+                <h3>技能二</h3>
+                <p>描述你對此技能的熟練程度以及相關經驗。</p>
+            </div>
+            <div class="skill-card">
+                <h3>技能三</h3>
+                <p>描述你對此技能的熟練程度以及相關經驗。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">作品集</h2>
+        <div class="portfolio-grid">
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x250?text=Project+1" alt="Project 1" class="project-img">
+                <div class="project-info">
+                    <h3>專案名稱 1</h3>
+                    <p>簡單描述這個專案的內容與你所負責的部分。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x250?text=Project+2" alt="Project 2" class="project-img">
+                <div class="project-info">
+                    <h3>專案名稱 2</h3>
+                    <p>簡單描述這個專案的內容與你所負責的部分。</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x250?text=Project+3" alt="Project 3" class="project-img">
+                <div class="project-info">
+                    <h3>專案名稱 3</h3>
+                    <p>簡單描述這個專案的內容與你所負責的部分。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="links">
+        <h2 class="section-title">常用連結</h2>
+        <div class="links-container">
+            <a href="https://github.com" target="_blank" class="link-item">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" class="link-item">LinkedIn</a>
+            <a href="mailto:your.email@example.com" class="link-item">Email 聯絡</a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">聯絡方式</h2>
+        <div class="contact-info">
+            <p>如果你對我的工作感興趣，或者有任何合作邀約，歡迎透過以下方式聯繫我：</p>
+            <p><strong>Email:</strong> your.email@example.com</p>
+            <p><strong>Phone:</strong> +886 912-345-678</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Your Name. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
